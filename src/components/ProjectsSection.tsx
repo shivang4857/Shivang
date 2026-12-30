@@ -23,44 +23,124 @@ interface ProjectTerminalConfig {
 }
 
 const TERMINAL_CONTENT: Record<string, ProjectTerminalConfig> = {
-  'Distributed Multivendor SaaS Platform': {
-    eyebrow: 'platform runtime',
-    summary: 'Marketplace orchestration, realtime event flow, and observability all in one rail instead of a wall of architecture words.',
-    footer: 'The point here was not feature count. It was getting a busy commerce system to behave under load without turning operations into theatre.',
+  'Beat22 Studios': {
+    eyebrow: 'agent runtime',
+    summary: 'Agents make the creative calls. A deterministic engine owns correctness, so nothing an agent proposes reaches the user unchecked.',
+    footer: 'The interesting part is not the model. It is the fallbacks, the gates and the audit trail around it.',
     signals: [
-      { label: 'surface', value: 'multivendor commerce' },
-      { label: 'mode', value: 'services + queues' },
-      { label: 'watch', value: 'otel + metrics' },
+      { label: 'surface', value: 'mix / master / vocals' },
+      { label: 'mode', value: 'agents + DSP engine' },
+      { label: 'watch', value: 'QA gates + budget' },
     ],
     commands: [
-      'nx deploy marketplace --scope api,worker,realtime',
-      'stream-events --topic user.activity --sink recommendations',
-      'trace-checkout --span orders.checkout --budget 200ms',
+      'run-agent mastering --fallback house-defaults',
+      'qa-gate --checks loudness,true-peak,codec-safety,silence,dc-offset,stereo',
+      'gateway budget-state --ceiling monthly --shadow-sample 15%',
     ],
     outputs: {
-      0: ['gateway healthy', 'seller, buyer, and admin flows wired'],
-      1: ['Kafka lag stable', 'ranking and notification events flowing'],
-      2: ['trace resolved in 184ms', 'Prometheus targets staying green'],
+      0: ['decision + plain-English reason returned', 'customer settings still win'],
+      1: ['each check passes or fails with a reason', 'codec re-encode simulated before sign-off'],
+      2: ['live budget state on the health endpoint', 'unpriced model calls counted, never silent'],
     },
   },
-  'Firecracker-Powered AI Coding Agent': {
-    eyebrow: 'sandbox runtime',
-    summary: 'This project needed isolation, orchestration, and enough context discipline to let an agent work without becoming a liability.',
-    footer: 'The terminal sits here because this project is infrastructure first. The interaction should feel like controlled execution, not a flashy demo.',
+  'Magic Search': {
+    eyebrow: 'retrieval runtime',
+    summary: 'One search box, two kinds of question. The router decides whether you are exploring or looking for something exact.',
+    footer: 'Hybrid retrieval fixed the failure that pure semantic search had: knowing exactly what you want.',
     signals: [
-      { label: 'surface', value: 'microVM sandbox' },
-      { label: 'mode', value: 'agent orchestration' },
-      { label: 'watch', value: 'bundle + state' },
+      { label: 'surface', value: 'music discovery' },
+      { label: 'mode', value: 'audio + text embeddings' },
+      { label: 'watch', value: 'intent routing' },
     ],
     commands: [
-      'spawn-vm --profile agent-sandbox --isolation firecracker',
-      'mount-workspace --context 1m-tokens --policy prune-smart',
-      'orchestrate-run --tools shell,exec,fs,xdot --bundle output.zip',
+      'route-intent "sounds like a dusty boom bap"',
+      'route-intent "the track named <title>"',
+      'search --reference-track upload.wav --embed clap',
     ],
     outputs: {
-      0: ['microVM ready', 'display server booted', 'sandbox boundary locked'],
-      1: ['workspace attached', 'context window hydrated', 'state metadata indexed'],
-      2: ['job completed', 'artifacts packaged', 'bundle ready for download'],
+      0: ['intent: exploratory', 'CLAP audio + MiniLM text embeddings blended'],
+      1: ['intent: navigational / proper noun', 'exact-match route takes over'],
+      2: ['reference track embedded', 'median latency about 150ms'],
+    },
+  },
+  'Ads & Ranking System': {
+    eyebrow: 'event runtime',
+    summary: 'Every play, click and view becomes an event. Ranking and delivery are decisions made on top of that stream.',
+    footer: 'Built from scratch and owned end to end, from ingestion to the seller-facing report.',
+    signals: [
+      { label: 'surface', value: 'sponsored discovery' },
+      { label: 'mode', value: 'queue + reranker' },
+      { label: 'watch', value: 'funnel analytics' },
+    ],
+    commands: [
+      'ingest-events --source ads,behavior --queue on',
+      'rerank --user-history plays --candidates sponsored',
+      'report seller-campaigns --funnel impression,play,conversion',
+    ],
+    outputs: {
+      0: ['100K+ events a day flowing', 'ingestion kept off the request path'],
+      1: ['candidates re-scored per user', 'personalised from past plays'],
+      2: ['campaigns grew from 200-300 to roughly 1K-2K a day', 'over ₹50 lakh in credits sold'],
+    },
+  },
+  'AI Music Detection Engine': {
+    eyebrow: 'screening runtime',
+    summary: 'A cheap first tier for most tracks, and a deeper second tier when the first is not enough.',
+    footer: 'The first model overfit. The fix was changing the representation, not tuning harder.',
+    signals: [
+      { label: 'surface', value: 'upload flow' },
+      { label: 'mode', value: 'DSP + transformer' },
+      { label: 'watch', value: 'validation set' },
+    ],
+    commands: [
+      'tier1 --features spectral,temporal,harmonic --model xgboost',
+      'tier2 --input mel-spectrogram --model cnn-transformer',
+      'validate --labeled-tracks 2000+',
+    ],
+    outputs: {
+      0: ['handcrafted signals scored', 'fast path for clear cases'],
+      1: ['self-attention reads long-range patterns', 'deeper verification for the rest'],
+      2: ['10K+ tracks screened', 'validated on 2,000+ labeled tracks'],
+    },
+  },
+  'Stem Ingestion & Encrypted HLS Streaming': {
+    eyebrow: 'media runtime',
+    summary: 'Uploads become adaptive, encrypted streams. The source files never leave the building.',
+    footer: 'Reliability here is boring on purpose: more than 99.9% of uploads processed, every day.',
+    signals: [
+      { label: 'surface', value: 'upload to playback' },
+      { label: 'mode', value: 'ingest + HLS' },
+      { label: 'watch', value: 'processing success' },
+    ],
+    commands: [
+      'ingest-stems --uploaders ~300/day',
+      'package-hls --encrypt on --adaptive on',
+      'serve-play --source-files hidden',
+    ],
+    outputs: {
+      0: ['50K+ beat uploads accepted', 'over 99.9% processed successfully'],
+      1: ['segments encrypted', 'multiple quality levels packaged'],
+      2: ['10K+ daily plays served', 'MP3 and source files never exposed'],
+    },
+  },
+  'Nimbus — Distributed AI Coding-Agent Cloud': {
+    eyebrow: 'sandbox runtime',
+    summary: 'Every agent job gets its own microVM, its own scoped repo access, and a full trace of what it thought and did.',
+    footer: 'Isolation, memory and observability, built as infrastructure first and a demo second.',
+    signals: [
+      { label: 'surface', value: 'microVM sandboxes' },
+      { label: 'mode', value: 'multi-agent orchestration' },
+      { label: 'watch', value: 'Langfuse + OTel traces' },
+    ],
+    commands: [
+      'spawn-vm --isolation firecracker --repo-scope github-app',
+      'memory recall --engine qdrant --summarize hierarchical',
+      'trace --genai-semconv on --tools all',
+    ],
+    outputs: {
+      0: ['sandbox booted in about 125ms', '50+ concurrent microVMs on one host'],
+      1: ['under 200ms p95 recall on 1M+ token sessions', 'about 45% fewer prompt tokens'],
+      2: ['100% reasoning and tool-call tracing', 'fault injection cut detection time to under 90 seconds'],
     },
   },
   'Conversational Portfolio': {
@@ -83,26 +163,7 @@ const TERMINAL_CONTENT: Record<string, ProjectTerminalConfig> = {
       2: ['hero untouched', 'storytelling layers synced to scroll'],
     },
   },
-  'Mystery Message — Anonymous Message Sending Platform': {
-    eyebrow: 'product runtime',
-    summary: 'Anonymous products are mostly trust problems. The interesting work is in guardrails, verification, and keeping the flow lightweight.',
-    footer: 'It is a simple interaction on the surface, but the product only works if identity and message integrity stay boringly reliable.',
-    signals: [
-      { label: 'surface', value: 'anonymous inbox' },
-      { label: 'mode', value: 'link-based flow' },
-      { label: 'watch', value: 'auth + validation' },
-    ],
-    commands: [
-      'provision-profile-link --mode anonymous',
-      'validate-message --schema zod --delivery inbox',
-      'issue-auth-session --provider nextauth --notify resend',
-    ],
-    outputs: {
-      0: ['public link generated', 'sender identity stays hidden'],
-      1: ['payload sanitized', 'message queued for recipient inbox'],
-      2: ['owner verified', 'notification and session flow ready'],
-    },
-  },
+
 };
 
 export default function ProjectsSection() {

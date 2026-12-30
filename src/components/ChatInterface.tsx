@@ -56,9 +56,21 @@ const QUERY_SUGGESTIONS: QuerySuggestion[] = [
   },
   {
     eyebrow: 'BEAT22',
-    label: 'What he actually shipped',
-    query: 'What did Shivang build for Beat22 as founding engineer?',
-    keywords: ['beat22', 'built', 'shipped', 'founding engineer', 'marketplace', 'saas'],
+    label: 'From founding engineer to CTO',
+    query: 'What did Shivang build at Beat22, from founding engineer to CTO?',
+    keywords: ['beat22', 'built', 'shipped', 'founding engineer', 'cto', 'marketplace', 'music'],
+  },
+  {
+    eyebrow: 'MAGIC SEARCH',
+    label: 'How the AI search works',
+    query: 'How does Magic Search work and what did it improve?',
+    keywords: ['magic search', 'search', 'retrieval', 'embeddings', 'discovery', 'rag', 'latency'],
+  },
+  {
+    eyebrow: 'AI AUDIO',
+    label: 'Beat22 Studios and detection',
+    query: 'Tell me about Beat22 Studios and the AI music detection engine.',
+    keywords: ['studios', 'agents', 'audio', 'detection', 'ai music', 'mixing', 'mastering', 'guardrails'],
   },
   {
     eyebrow: 'EDGE',
@@ -115,11 +127,11 @@ const GREETINGS: Message[] = [
   },
   {
     role: 'assistant',
-    content: "Welcome. I'm an AI with mass of context about one engineer and zero opinions about the weather.\n\nAsk about Shivang's experience shipping platforms from zero to one, the infra behind Beat22, his DevOps war stories, or literally anything in his portfolio.\n\nI hallucinate less than GPT-4 because my entire world is one resume. Hard to make things up when the dataset is this small.",
+    content: "Welcome. I'm an AI with mass of context about one engineer and zero opinions about the weather.\n\nAsk about Shivang's experience shipping platforms from zero to one, the AI and infra behind Beat22, his DevOps war stories, or literally anything in his portfolio.\n\nI hallucinate less than GPT-4 because my entire world is one resume. Hard to make things up when the dataset is this small.",
   },
   {
     role: 'assistant',
-    content: "Another AI chatbot, I know. But this one has a very narrow job: convince you that Shivang knows what he's doing.\n\nAsk about his backend systems, cloud architecture, projects, or how he went from college to founding engineer. I've got the context. I've got the answers. I do not have feelings (yet).\n\nType something or tap a suggestion — I won't judge. I literally can't.",
+    content: "Another AI chatbot, I know. But this one has a very narrow job: convince you that Shivang knows what he's doing.\n\nAsk about his backend systems, cloud architecture, projects, or how he went from college to CTO in about eighteen months of full-time work. I've got the context. I've got the answers. I do not have feelings (yet).\n\nType something or tap a suggestion — I won't judge. I literally can't.",
   },
 ];
 
@@ -129,6 +141,7 @@ const SECTION_SHORTCUTS: SectionShortcut[] = [
   { id: 'craft', label: 'Skills', symbol: '✦' },
   { id: 'journey', label: 'Experience', symbol: '↗' },
   { id: 'work', label: 'Projects', symbol: '▣' },
+  { id: 'writing', label: 'Writing', symbol: '✎' },
   { id: 'contact', label: 'Contact', symbol: '@' },
 ];
 

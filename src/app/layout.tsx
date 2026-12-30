@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Shivang — A Conversational Portfolio",
-  description: "Explore my story through dialogue. A portfolio reimagined as a conversation.",
+  description: "Shivang Dwivedi: CTO and founding engineer at Beat22. Explore the story through dialogue: search, ads, streaming, audio AI and agentic systems.",
 };
 
 export default function RootLayout({

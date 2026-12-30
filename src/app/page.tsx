@@ -8,6 +8,7 @@ import EducationSection from '@/components/EducationSection';
 import SkillsSection from '@/components/SkillsSection';
 import ExperienceSection from '@/components/ExperienceSection';
 import ProjectsSection from '@/components/ProjectsSection';
+import WritingSection from '@/components/WritingSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 import ScrollProvider from '@/components/ScrollProvider';
@@ -32,6 +33,7 @@ export default function Home() {
       <SkillsSection />
       <ExperienceSection />
       <ProjectsSection />
+      <WritingSection />
       <ContactSection />
       <Footer />
     </main>

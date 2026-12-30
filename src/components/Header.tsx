@@ -15,6 +15,7 @@ const NAV_ITEMS = [
   { label: 'Skills', href: '#craft', symbol: '✦' },
   { label: 'Experience', href: '#journey', symbol: '↗' },
   { label: 'Projects', href: '#work', symbol: '▣' },
+  { label: 'Writing', href: '#writing', symbol: '✎' },
   { label: 'Contact', href: '#contact', symbol: '@' },
 ];
 

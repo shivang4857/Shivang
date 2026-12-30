@@ -4,6 +4,8 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { personalData } from '@/lib/personal-data';
 import SectionReveal from './SectionReveal';
+import { CV_URL } from '@/lib/constants';
+import { smoothScrollTo } from '@/lib/scroll';
 
 export default function ContactSection() {
   const ref = useRef(null);
@@ -13,8 +15,16 @@ export default function ContactSection() {
     { label: 'EMAIL', href: `mailto:${personalData.contact.email}`, value: personalData.contact.email },
     { label: 'GITHUB', href: personalData.contact.github, value: 'github.com/shivang4857' },
     { label: 'LINKEDIN', href: personalData.contact.linkedin, value: 'linkedin.com/in/shivang4857' },
-    { label: 'TWITTER', href: personalData.contact.twitter, value: 'x.com/shivang_4857' },
+    { label: 'X / TWITTER', href: personalData.contact.twitter, value: 'x.com/shivang_4857' },
+    { label: 'CV', href: CV_URL, value: 'Download my CV' },
+    { label: 'ASK THE ASSISTANT', href: '#top', value: 'Ask my AI anything about my work' },
   ];
+
+  const askAssistant = (e: React.MouseEvent) => {
+    e.preventDefault();
+    smoothScrollTo(0, 0);
+    setTimeout(() => document.querySelector<HTMLInputElement>('input[data-chat-input="true"]')?.focus(), 600);
+  };
 
   return (
     <SectionReveal id="contact">
@@ -28,7 +38,7 @@ export default function ContactSection() {
         >
           <div style={{ width: '36px', height: '1px', background: 'var(--accent-primary)', opacity: 0.4 }} />
           <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 500, letterSpacing: '0.18em', color: 'var(--text-muted)', textTransform: 'uppercase' as const }}>
-            Chapter 06 &mdash; Connect
+            Chapter 07 &mdash; Connect
           </span>
         </motion.div>
 
@@ -55,8 +65,9 @@ export default function ContactSection() {
             <motion.a
               key={link.label}
               href={link.href}
-              target={link.label === 'EMAIL' ? undefined : '_blank'}
-              rel={link.label === 'EMAIL' ? undefined : 'noopener noreferrer'}
+              target={link.label === 'EMAIL' || link.href === '#top' ? undefined : '_blank'}
+              rel={link.label === 'EMAIL' || link.href === '#top' ? undefined : 'noopener noreferrer'}
+              onClick={link.href === '#top' ? askAssistant : undefined}
               initial={{ opacity: 0, y: 10 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.2 + i * 0.06, duration: 0.4 }}
