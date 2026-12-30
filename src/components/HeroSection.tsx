@@ -65,7 +65,7 @@ export default function HeroSection() {
               >
                 Shivang Dwivedi
                 <br />
-                <span style={{ color: 'var(--text-accent)' }}>builds the AI behind Beat22.</span>
+                <span style={{ color: 'var(--text-accent)' }}>builds systems that hold up.</span>
               </motion.h1>
 
               <motion.p
@@ -79,7 +79,7 @@ export default function HeroSection() {
                   margin: '22px 0 0',
                 }}
               >
-                CTO and founding engineer. Search, ads ranking, audio AI and streaming infrastructure. Ask the assistant anything about the work.
+                Software engineer working on AI, search and infrastructure. Ask the assistant anything about the work.
               </motion.p>
             </motion.div>
           )}

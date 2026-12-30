@@ -5,9 +5,9 @@ import "./globals.css";
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
-const title = "Shivang Dwivedi | CTO and Founding Engineer";
+const title = "Shivang Dwivedi | Software Engineer";
 const description =
-  "Shivang Dwivedi, CTO and founding engineer at Beat22. Search, ads ranking, audio AI and streaming infrastructure. Ask the assistant about the work.";
+  "Shivang Dwivedi, software engineer working on AI, search and infrastructure. Ask the assistant about the work.";
 
 export const metadata: Metadata = {
   title,
