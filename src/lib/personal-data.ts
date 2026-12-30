@@ -100,46 +100,6 @@ I work directly with the people who use what we build: producers, music engineer
 
   projects: [
     {
-      title: "Beat22 Studios",
-      tagline: "A multi-agent AI audio studio where agents decide and a deterministic engine is accountable.",
-      description: "A production multi-agent studio for mixing, mastering and vocal cleaning. LLM agents own creative and judgment decisions; a deterministic signal-processing engine owns correctness, and no agent output reaches the user unchecked. If an agent fails or is unsure, the system falls back to house defaults, and the customer's settings always win. Inference cost is governed at the gateway with shadow-sampling and a hard monthly budget ceiling. Knowledge lives in a versioned, citation-provenance RAG registry, and every output passes named QA gates (loudness, true-peak, codec safety, silence, DC offset, stereo correlation). Supports 140 concurrent stems per session and is covered by 1,200+ regression tests.",
-      tech: ["Agno", "LiteLLM", "AWS Bedrock", "RAG", "Deterministic DSP", "Python"],
-      category: "AI / Audio",
-      year: "2026"
-    },
-    {
-      title: "Magic Search",
-      tagline: "AI music discovery that handles both 'sounds like X' and 'the track named X'.",
-      description: "Conventional semantic search handled conceptual queries well but failed when a user knew exactly which track or artist they wanted. Magic Search combines CLAP audio embeddings with MiniLM text embeddings and routes by intent, separating exploratory queries from precise ones. LangGraph orchestrates the pipeline, with a LangChain sub-agent preparing context. Users can also search by a reference track. It recovered 35%+ of navigational and proper-noun searches at about 150ms median latency and contributed to the platform's 2.5x GMV growth.",
-      tech: ["CLAP", "MiniLM", "LangGraph", "LangChain", "Intent routing"],
-      category: "AI / Search",
-      year: "2026"
-    },
-    {
-      title: "Ads & Ranking System",
-      tagline: "Performance advertising and sponsored discovery, built from scratch and owned end to end.",
-      description: "Event ingestion, a reranker model, campaign delivery, targeting, funnel analytics and seller-facing reporting. Ranking is personalized from user behavior, mainly past plays, with a reranker re-scoring candidates per user. Cloud-native on AWS with a queue handling the event flow. It processes 100K+ ad and behavioral events a day, grew from 200-300 to roughly 1K-2K campaigns a day, and has sold over ₹50 lakh in ad credits.",
-      tech: ["AWS", "Queues", "Reranker model", "Event ingestion", "Funnel analytics"],
-      category: "Backend / Ads",
-      year: "2025"
-    },
-    {
-      title: "AI Music Detection Engine",
-      tagline: "A two-tier system that screens uploads for AI-generated music.",
-      description: "Tier one uses DSP features with XGBoost on spectral, temporal and harmonic signals. Tier two is a CNN-Transformer on Mel-spectrograms for deeper verification. The first XGBoost model overfit its training data; moving to a transformer with self-attention captured long-range temporal and harmonic patterns that handcrafted features miss. It has screened 10K+ tracks and was validated on 2,000+ labeled tracks, and sits in the upload flow next to a copyright-compliance pipeline.",
-      tech: ["XGBoost", "CNN-Transformer", "Mel-spectrograms", "DSP"],
-      category: "ML / Integrity",
-      year: "2026"
-    },
-    {
-      title: "Stem Ingestion & Encrypted HLS Streaming",
-      tagline: "Secure media infrastructure from upload to adaptive playback.",
-      description: "Stem ingestion plus encrypted HLS delivery that streams without exposing source files. About 300 daily uploaders and 50K+ beat uploads at over 99.9% processing success, serving 10K+ daily plays through secure adaptive streaming.",
-      tech: ["HLS", "AWS", "Node.js", "S3", "Encryption"],
-      category: "Backend / Media",
-      year: "2025"
-    },
-    {
       title: "Nimbus - Distributed AI Coding-Agent Cloud",
       tagline: "Sandboxed AI coding agents on Firecracker microVMs, with persistent memory and full tracing.",
       description: "A multi-agent coding platform that provisions Firecracker microVMs with GitHub App-scoped repo access. Sandboxes boot in about 125ms and it was load-tested to 50+ concurrent microVMs on a single host. A persistent memory engine (Qdrant retrieval, hierarchical summarization, a structured fact graph) holds under 200ms p95 recall on synthetic 1M+ token sessions and cuts prompt tokens about 45% against a naive baseline. Langfuse and OpenTelemetry give 100% reasoning and tool-call tracing, and fault-injection testing cut mean time to detect from about 5 minutes to under 90 seconds.",
@@ -148,14 +108,51 @@ I work directly with the people who use what we build: producers, music engineer
       year: "2025"
     },
     {
-      title: "Conversational Portfolio",
-      tagline: "This experience you're interacting with right now.",
-      description: "A portfolio reimagined as a dialogue. Visitors explore my story through conversation powered by a personal AI assistant with strict context boundaries. Built with Next.js, Framer Motion, and OpenAI API.",
-      tech: ["Next.js", "TypeScript", "Framer Motion", "Tailwind CSS", "OpenAI API"],
-      category: "Creative / Full-Stack",
-      year: "2026"
+      title: "Distributed Multivendor SaaS Platform",
+      tagline: "Full-stack marketplace with microservices, observability, and real-time features.",
+      description: "Architected an end-to-end multivendor SaaS platform with 3 roles (user/seller/admin), 10+ core feature modules (auth with OTP, seller onboarding, products, discounts, cart/wishlist, orders, coupons, notifications, chat, recommendations) and 30+ secured API endpoints. Implemented Kafka-based user activity tracking, Stripe onboarding for sellers, and full observability with Prometheus, Grafana, OpenTelemetry, Loki, and Jaeger across all microservices.",
+      tech: ["Nx Monorepo", "Kafka", "Node.js", "GraphQL", "Next.js", "Grafana", "Prometheus"],
+      category: "Backend / Platform",
+      year: "2025"
+    },
+    {
+      title: "Mystery Message",
+      tagline: "Share a unique link, receive messages without revealing the sender's identity.",
+      description: "An anonymous messaging platform built with Next.js where users share a unique link and receive messages without revealing the sender's identity. Features: anonymous messaging via shareable profile/message link, NextAuth for secure inbox management, messages stored in MongoDB, form validation with Zod, modern UI with Tailwind CSS + shadcn/ui, and Resend for email verification/notifications.",
+      tech: ["Next.js", "TypeScript", "MongoDB", "NextAuth", "Zod", "Tailwind CSS", "shadcn/ui", "Resend"],
+      category: "Full-Stack",
+      year: "2025",
+      url: "https://mystery-message-anonymous-message-sending-platfrom.vercel.app"
+    },
+    {
+      title: "MeTube",
+      tagline: "YouTube-inspired streaming platform built with React.",
+      description: "A video streaming application exploring media delivery, component architecture, and real-time UI patterns. Built as a React project.",
+      tech: ["React", "JavaScript", "APIs", "CSS"],
+      category: "Frontend",
+      year: "2024"
     }
   ],
+
+  // Edit this list to change the "Currently building" section. Keep entries short and true.
+  building: [
+    {
+      title: "Beat22 Studios",
+      summary: "A multi-agent AI audio studio where agents decide and a deterministic engine is accountable.",
+      tags: ["Multi-agent", "Audio DSP", "RAG"],
+      status: "In production"
+    },
+    {
+      title: "AI music detection",
+      summary: "A two-tier system that screens uploads for AI-generated music.",
+      tags: ["XGBoost", "CNN-Transformer", "Audio"],
+      status: "In production"
+    }
+  ] as { title: string; summary: string; tags: string[]; status: string }[],
+
+  // dev.to account used by the Writing section. Posts published there appear automatically.
+  devto: "shivang4857",
+
 
   // Long-form writing. Add an entry per post and the Writing section lists it automatically.
   // Example: { title: "Decoupling recording from analysis", url: "https://...", date: "2026-02-10", platform: "Blog", summary: "One line on what the post covers." }

@@ -47,7 +47,7 @@ export default function ContactSection() {
           initial={{ opacity: 0, y: 10 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.1, duration: 0.4 }}
-          className="contact-card contact-card-primary"
+          className="contact-card contact-card-primary spot"
           style={{ ...card, marginBottom: '16px', borderColor: 'rgba(232, 163, 61, 0.28)' }}
         >
           <span style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
@@ -69,7 +69,7 @@ export default function ContactSection() {
               initial={{ opacity: 0, y: 10 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.16 + i * 0.05, duration: 0.4 }}
-              className="contact-card"
+              className="contact-card spot"
               style={card}
             >
               <span style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>

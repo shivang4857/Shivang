@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, DownloadSimple, ArrowUp, User, TrendUp, Compass, Briefcase, SquaresFour, PencilSimpleLine, EnvelopeSimple } from '@phosphor-icons/react';
+import { Check, DownloadSimple, ArrowUp, User, Compass, Briefcase, SquaresFour, PencilSimpleLine, EnvelopeSimple } from '@phosphor-icons/react';
 import type { Icon } from '@phosphor-icons/react';
 import ThinkingIndicator from './ThinkingIndicator';
 import SuggestionChips from './SuggestionChips';

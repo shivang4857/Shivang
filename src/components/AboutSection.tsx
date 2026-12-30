@@ -8,6 +8,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { personalData } from '@/lib/personal-data';
 import useEnhancedMotion from '@/hooks/useEnhancedMotion';
 import SectionReveal from './SectionReveal';
+import Mark from './Mark';
+
+function Highlighted({ text, phrases }: { text: string; phrases: string[] }) {
+  const parts = text.split(new RegExp(`(${phrases.join('|')})`));
+  return <>{parts.map((part, i) => (phrases.includes(part) ? <Mark key={i}>{part}</Mark> : part))}</>;
+}
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -66,7 +72,7 @@ export default function AboutSection() {
           transition={{ duration: 0.5, delay: 0.2 }}
           style={{ fontFamily: 'var(--font-body)', fontSize: '17px', lineHeight: 1.8, color: 'var(--text-secondary)', marginBottom: '24px' }}
         >
-          {personalData.about.short}
+          <Highlighted text={personalData.about.short} phrases={['production-grade systems', 'ten engineers']} />
         </motion.p>
 
         <motion.div
