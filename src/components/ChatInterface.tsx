@@ -2,6 +2,8 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Check, DownloadSimple, ArrowUp, User, TrendUp, Compass, Briefcase, SquaresFour, PencilSimpleLine, EnvelopeSimple } from '@phosphor-icons/react';
+import type { Icon } from '@phosphor-icons/react';
 import ThinkingIndicator from './ThinkingIndicator';
 import SuggestionChips from './SuggestionChips';
 import { CV_URL } from '@/lib/constants';
@@ -10,7 +12,7 @@ import { smoothScrollTo } from '@/lib/scroll';
 interface SectionShortcut {
   id: string;
   label: string;
-  symbol: string;
+  Icon: Icon;
 }
 
 interface Message {
@@ -32,14 +34,7 @@ interface QuerySuggestion {
   keywords: string[];
 }
 
-const ROTATING_PLACEHOLDERS = [
-  'Scrolling is outdated. My portfolio is RAG-ask smarter.',
-  "If you're scrolling, you're doing it wrong. Just query.",
-  'I killed scrolling-this portfolio runs on RAG. Ask.',
-  'Scroll if you must. Query if you’re smart.',
-  "Portfolio's indexed. Your move-scroll or query.",
-  'Why scroll like a user when you can query like a dev?',
-] as const;
+const ROTATING_PLACEHOLDERS = ["Ask about Shivang's work"] as const;
 
 const QUERY_SUGGESTIONS: QuerySuggestion[] = [
   {
@@ -74,13 +69,13 @@ const QUERY_SUGGESTIONS: QuerySuggestion[] = [
   },
   {
     eyebrow: 'EDGE',
-    label: 'Why he is different',
+    label: 'What sets him apart',
     query: 'What makes Shivang different from a typical backend engineer?',
     keywords: ['different', 'edge', 'why', 'unique', 'backend', 'platform'],
   },
   {
-    eyebrow: 'WAR STORIES',
-    label: 'Production and DevOps scars',
+    eyebrow: 'PRODUCTION',
+    label: 'Production and DevOps',
     query: 'Tell me about Shivang’s production, DevOps, and distributed systems experience.',
     keywords: ['devops', 'production', 'distributed', 'systems', 'reliability', 'infra', 'scaling'],
   },
@@ -92,7 +87,7 @@ const QUERY_SUGGESTIONS: QuerySuggestion[] = [
   },
   {
     eyebrow: 'WORK STYLE',
-    label: 'How he works under pressure',
+    label: 'How he ships under pressure',
     query: 'How does Shivang approach architecture, iteration, and shipping under pressure?',
     keywords: ['process', 'work style', 'architecture', 'shipping', 'pressure', 'iteration'],
   },
@@ -109,8 +104,8 @@ const QUERY_SUGGESTIONS: QuerySuggestion[] = [
     keywords: ['contact', 'reach', 'email', 'linkedin', 'github', 'twitter'],
   },
   {
-    eyebrow: 'NOISE FILTER',
-    label: 'Scroll vs query',
+    eyebrow: 'SUMMARY',
+    label: 'The short version',
     query: 'Give me the sharp version of Shivang’s portfolio in one answer.',
     keywords: ['summary', 'quick', 'sharp', 'scroll', 'query', 'overview'],
   },
@@ -119,30 +114,17 @@ const QUERY_SUGGESTIONS: QuerySuggestion[] = [
 const GREETINGS: Message[] = [
   {
     role: 'assistant',
-    content: "I was trained on exactly one person's career and I still know more about distributed systems than most LinkedIn influencers.\n\nI'm Shivang's portfolio assistant — ask me about his work, stack, projects, or why he builds things the way he does.\n\nFair warning: I only talk about Shivang. Asking me anything else is like asking your Kubernetes cluster to make coffee.",
-  },
-  {
-    role: 'assistant',
-    content: "You've reached the only AI on the internet that won't pretend to know everything. I know exactly one thing: Shivang Dwivedi.\n\nHis systems, his stack, his projects, his philosophy — all fair game. Everything else gets a polite redirect and a mild existential crisis.\n\nPick a topic below or just type. I promise I'm faster than his CI/CD pipeline.",
-  },
-  {
-    role: 'assistant',
-    content: "Welcome. I'm an AI with mass of context about one engineer and zero opinions about the weather.\n\nAsk about Shivang's experience shipping platforms from zero to one, the AI and infra behind Beat22, his DevOps war stories, or literally anything in his portfolio.\n\nI hallucinate less than GPT-4 because my entire world is one resume. Hard to make things up when the dataset is this small.",
-  },
-  {
-    role: 'assistant',
-    content: "Another AI chatbot, I know. But this one has a very narrow job: convince you that Shivang knows what he's doing.\n\nAsk about his backend systems, cloud architecture, projects, or how he went from college to CTO in about eighteen months of full-time work. I've got the context. I've got the answers. I do not have feelings (yet).\n\nType something or tap a suggestion — I won't judge. I literally can't.",
+    content: "I'm Shivang's portfolio assistant. Ask about his work at Beat22, the projects he has shipped, his stack, or how to reach him.\n\nI only answer from what is in this portfolio, so anything outside it gets a short redirect.",
   },
 ];
 
 const SECTION_SHORTCUTS: SectionShortcut[] = [
-  { id: 'about', label: 'About', symbol: '◌' },
-  { id: 'education', label: 'Education', symbol: '△' },
-  { id: 'craft', label: 'Skills', symbol: '✦' },
-  { id: 'journey', label: 'Experience', symbol: '↗' },
-  { id: 'work', label: 'Projects', symbol: '▣' },
-  { id: 'writing', label: 'Writing', symbol: '✎' },
-  { id: 'contact', label: 'Contact', symbol: '@' },
+  { id: 'about', label: 'About', Icon: User },
+  { id: 'journey', label: 'Experience', Icon: Briefcase },
+  { id: 'work', label: 'Projects', Icon: SquaresFour },
+  { id: 'approach', label: 'Approach', Icon: Compass },
+  { id: 'writing', label: 'Writing', Icon: PencilSimpleLine },
+  { id: 'contact', label: 'Contact', Icon: EnvelopeSimple },
 ];
 
 function createFallbackReply(): Message {
@@ -195,11 +177,13 @@ function isCVRequest(msg: string): boolean {
   return CV_PATTERNS.some(p => p.test(msg));
 }
 
-async function callChatAPI(message: string): Promise<Message> {
+type HistoryTurn = { role: 'user' | 'assistant'; content: string };
+
+async function callChatAPI(message: string, history: HistoryTurn[]): Promise<Message> {
   if (isCVRequest(message)) {
     return {
       role: 'assistant',
-      content: "Here's Shivang's CV — one page of systems built, platforms shipped, and infrastructure owned from zero to production.",
+      content: "Here is Shivang's CV: one page covering the systems he has built, platforms shipped and infrastructure owned.",
       showCV: true,
     };
   }
@@ -208,7 +192,7 @@ async function callChatAPI(message: string): Promise<Message> {
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message }),
+      body: JSON.stringify({ message, history }),
     });
 
     const data = await res.json().catch(() => null);
@@ -295,19 +279,16 @@ function CVDownloadButton() {
           transition={{ duration: 0.6, repeat: stage === 'preparing' || stage === 'ready' ? Infinity : 0 }}
         >
           {stage === 'done' ? (
-            <motion.svg
-              width="18" height="18" viewBox="0 0 14 14" fill="none"
+            <motion.span
               initial={{ scale: 0, rotate: -90 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 15 }}
+              style={{ display: 'flex' }}
             >
-              <path d="M3 7l3 3 5-6" stroke={cfg.iconColor} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </motion.svg>
+              <Check size={18} weight="bold" color={cfg.iconColor} aria-hidden />
+            </motion.span>
           ) : (
-            <svg width="18" height="18" viewBox="0 0 14 14" fill="none">
-              <path d="M7 2v8M7 10l-3-3M7 10l3-3" stroke={cfg.iconColor} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M2 12h10" stroke={cfg.iconColor} strokeWidth="1.3" strokeLinecap="round" />
-            </svg>
+            <DownloadSimple size={18} weight="bold" color={cfg.iconColor} aria-hidden />
           )}
         </motion.div>
 
@@ -335,8 +316,8 @@ function CVDownloadButton() {
   );
 }
 
-function getRandomGreeting(): Message {
-  return GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
+function getGreeting(): Message {
+  return GREETINGS[0];
 }
 
 function getRandomPlaceholder(exclude?: string) {
@@ -346,7 +327,7 @@ function getRandomPlaceholder(exclude?: string) {
 }
 
 export default function ChatInterface({ placeholder, onChatModeChange }: ChatInterfaceProps) {
-  const [messages, setMessages] = useState<Message[]>(() => [getRandomGreeting()]);
+  const [messages, setMessages] = useState<Message[]>(() => [getGreeting()]);
   const [input, setInput] = useState('');
   const [isThinking, setIsThinking] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -413,12 +394,17 @@ export default function ChatInterface({ placeholder, onChatModeChange }: ChatInt
     setInput('');
     setIsThinking(true);
 
-    const answer = await callChatAPI(text.trim());
+    const history = messages
+      .slice(1)
+      .filter(m => !m.showCV)
+      .slice(-6)
+      .map(({ role, content }) => ({ role, content }));
+    const answer = await callChatAPI(text.trim(), history);
 
     setMessages(prev => [...prev, answer]);
     setIsThinking(false);
     setIsSuggestionDismissed(false);
-  }, [isThinking, enterChatMode]);
+  }, [isThinking, enterChatMode, messages]);
 
   const handleSuggestionSelect = useCallback((query: string) => {
     void handleSend(query);
@@ -463,7 +449,7 @@ export default function ChatInterface({ placeholder, onChatModeChange }: ChatInt
       height: chatMode ? '100%' : 'auto',
     }}>
 
-      {/* Chat messages area — always visible in chat mode, only when >1 message otherwise */}
+      {/* Chat messages area - always visible in chat mode, only when >1 message otherwise */}
       {(chatMode || messages.length > 1) && (
         <div
           ref={chatAreaRef}
@@ -531,7 +517,7 @@ export default function ChatInterface({ placeholder, onChatModeChange }: ChatInt
                               textAlign: 'center',
                             }}
                           >
-                            {section.symbol}
+                            <section.Icon size={15} weight="regular" aria-hidden />
                           </span>
                           <span>{section.label}</span>
                         </motion.button>
@@ -547,7 +533,7 @@ export default function ChatInterface({ placeholder, onChatModeChange }: ChatInt
                     padding: '12px 20px',
                     borderRadius: '20px 20px 4px 20px',
                     background: 'var(--accent-muted)',
-                    border: '1px solid rgba(212, 168, 83, 0.1)',
+                    border: '1px solid rgba(232, 163, 61, 0.1)',
                     fontFamily: 'var(--font-body)',
                     fontSize: '15px',
                     color: 'var(--text-primary)',
@@ -575,7 +561,7 @@ export default function ChatInterface({ placeholder, onChatModeChange }: ChatInt
         </div>
       )}
 
-      {/* Input bar — pinned to bottom in chat mode */}
+      {/* Input bar - pinned to bottom in chat mode */}
       <div style={{ flexShrink: 0, position: 'relative' }}>
         <AnimatePresence>
           {showSuggestionDropdown && (
@@ -591,7 +577,7 @@ export default function ChatInterface({ placeholder, onChatModeChange }: ChatInt
                 bottom: 'calc(100% + 12px)',
                 padding: '10px',
                 borderRadius: '20px',
-                border: '1px solid rgba(212, 168, 83, 0.14)',
+                border: '1px solid rgba(232, 163, 61, 0.14)',
                 background: 'rgba(20, 19, 17, 0.96)',
                 backdropFilter: 'blur(16px)',
                 boxShadow: '0 20px 60px rgba(0, 0, 0, 0.34)',
@@ -626,7 +612,7 @@ export default function ChatInterface({ placeholder, onChatModeChange }: ChatInt
                     fontFamily: 'var(--font-mono)',
                     fontSize: '10px',
                     letterSpacing: '0.08em',
-                    color: 'rgba(212, 168, 83, 0.78)',
+                    color: 'rgba(232, 163, 61, 0.78)',
                     background: 'transparent',
                     border: 'none',
                     padding: 0,
@@ -660,8 +646,8 @@ export default function ChatInterface({ placeholder, onChatModeChange }: ChatInt
                         width: '100%',
                         padding: '12px 14px',
                         borderRadius: '14px',
-                        border: isActive ? '1px solid rgba(212, 168, 83, 0.18)' : '1px solid transparent',
-                        background: isActive ? 'rgba(212, 168, 83, 0.08)' : 'rgba(255, 255, 255, 0.02)',
+                        border: isActive ? '1px solid rgba(232, 163, 61, 0.18)' : '1px solid transparent',
+                        background: isActive ? 'rgba(232, 163, 61, 0.08)' : 'rgba(255, 255, 255, 0.02)',
                         cursor: 'pointer',
                         textAlign: 'left',
                         transition: 'all 0.18s ease',
@@ -688,9 +674,9 @@ export default function ChatInterface({ placeholder, onChatModeChange }: ChatInt
 
         <motion.div
           animate={{
-            borderColor: isFocused ? 'rgba(212, 168, 83, 0.28)' : 'rgba(200, 180, 140, 0.13)',
+            borderColor: isFocused ? 'rgba(232, 163, 61, 0.28)' : 'rgba(190, 196, 208, 0.13)',
             boxShadow: isFocused
-              ? '0 0 0 1px rgba(212, 168, 83, 0.08), 0 0 20px rgba(212, 168, 83, 0.04)'
+              ? '0 0 0 1px rgba(232, 163, 61, 0.08), 0 0 20px rgba(232, 163, 61, 0.04)'
               : '0 0 0 0px transparent',
           }}
           transition={{ duration: 0.4, ease: 'easeOut' }}
@@ -717,7 +703,7 @@ export default function ChatInterface({ placeholder, onChatModeChange }: ChatInt
                   left: 0,
                   width: '30%',
                   height: '100%',
-                  background: 'linear-gradient(90deg, transparent, rgba(212, 168, 83, 0.04), transparent)',
+                  background: 'linear-gradient(90deg, transparent, rgba(232, 163, 61, 0.04), transparent)',
                   pointerEvents: 'none',
                   zIndex: 0,
                 }}
@@ -790,7 +776,7 @@ export default function ChatInterface({ placeholder, onChatModeChange }: ChatInt
                 whileTap={input.trim() && !isThinking ? { scale: 0.9, rotate: 2 } : {}}
                 animate={{
                   opacity: !input.trim() || isThinking ? 0.2 : 1,
-                  borderColor: input.trim() ? 'rgba(212, 168, 83, 0.3)' : 'rgba(200, 180, 140, 0.13)',
+                  borderColor: input.trim() ? 'rgba(232, 163, 61, 0.3)' : 'rgba(190, 196, 208, 0.13)',
                 }}
                 transition={{ duration: 0.25 }}
                 style={{
@@ -805,19 +791,13 @@ export default function ChatInterface({ placeholder, onChatModeChange }: ChatInt
                   cursor: !input.trim() || isThinking ? 'not-allowed' : 'pointer',
                 }}
               >
-                <motion.svg
-                  width="16" height="16" viewBox="0 0 14 14" fill="none"
-                  animate={{ y: input.trim() ? [0, -1, 0] : 0 }}
-                  transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  <path d="M7 12V2M7 2L3 6M7 2l4 4" stroke={input.trim() ? 'var(--accent-primary)' : 'var(--text-secondary)'} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                </motion.svg>
+                <ArrowUp size={16} weight="bold" color={input.trim() ? 'var(--accent-primary)' : 'var(--text-secondary)'} aria-hidden />
               </motion.button>
             </div>
           </div>
         </motion.div>
 
-        {/* Suggestion chips — only visible before chat mode */}
+        {/* Suggestion chips - only visible before chat mode */}
         {!chatMode && (
           <motion.div
             style={{ marginTop: '20px' }}

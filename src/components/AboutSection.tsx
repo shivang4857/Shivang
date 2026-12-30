@@ -2,6 +2,7 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
+import { CaretDown } from '@phosphor-icons/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { personalData } from '@/lib/personal-data';
@@ -15,7 +16,6 @@ export default function AboutSection() {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const bodyRef = useRef<HTMLParagraphElement>(null);
   const philosophyRef = useRef<HTMLDivElement>(null);
-  const valuesRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const [expanded, setExpanded] = useState(false);
   const enhancedMotion = useEnhancedMotion();
@@ -40,9 +40,6 @@ export default function AboutSection() {
       if (philosophyRef.current) {
         gsap.fromTo(philosophyRef.current, { y: 26 }, { y: -18, ease: 'none', scrollTrigger: trigger });
       }
-      if (valuesRef.current) {
-        gsap.fromTo(valuesRef.current, { y: 36 }, { y: -8, ease: 'none', scrollTrigger: trigger });
-      }
     }, ref);
 
     return () => ctx.revert();
@@ -52,18 +49,6 @@ export default function AboutSection() {
     <SectionReveal id="about">
       <div ref={ref} style={{ maxWidth: '720px', margin: '0 auto', padding: '120px 28px 80px' }}>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5 }}
-          style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '52px' }}
-        >
-          <div style={{ width: '36px', height: '1px', background: 'var(--accent-primary)', opacity: 0.4 }} />
-          <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 500, letterSpacing: '0.18em', color: 'var(--text-muted)', textTransform: 'uppercase' as const }}>
-            Chapter 01 &mdash; The Person
-          </span>
-        </motion.div>
-
         <motion.h2
           ref={headingRef}
           initial={{ opacity: 0, y: 16 }}
@@ -71,8 +56,7 @@ export default function AboutSection() {
           transition={{ duration: 0.5, delay: 0.1 }}
           style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px, 5vw, 52px)', fontWeight: 500, lineHeight: 1.15, color: 'var(--text-primary)', marginBottom: '44px' }}
         >
-          A Dialogue<br />
-          <span style={{ color: 'var(--text-accent)' }}>Beyond the Syntax.</span>
+          About <span style={{ color: 'var(--text-accent)' }}>me.</span>
         </motion.h2>
 
         <motion.p
@@ -109,7 +93,7 @@ export default function AboutSection() {
         >
           {expanded ? 'Collapse' : 'Read more'}
           <motion.span animate={{ rotate: expanded ? 180 : 0 }} transition={{ duration: 0.25 }} style={{ display: 'inline-block' }}>
-            &#8595;
+            <CaretDown size={14} weight="bold" aria-hidden />
           </motion.span>
         </button>
 
@@ -136,22 +120,19 @@ export default function AboutSection() {
         </motion.div>
 
         <motion.div
-          ref={valuesRef}
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.4, duration: 0.5 }}
-          style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}
+          transition={{ delay: 0.5, duration: 0.5 }}
+          style={{ marginTop: '56px', paddingTop: '28px', borderTop: '1px solid var(--border-subtle)' }}
         >
-          {personalData.meta.values.map((value) => (
-            <span
-              key={value}
-              style={{
-                fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--text-muted)', padding: '8px 16px',
-                borderRadius: '999px', border: '1px solid var(--border-subtle)',
-              }}
-            >
-              {value}
-            </span>
+          {personalData.education.map((edu) => (
+            <div key={edu.degree} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px 24px' }}>
+              <div>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 500, color: 'var(--text-primary)', margin: 0 }}>{edu.degree}</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--text-muted)', margin: '2px 0 0' }}>{edu.institution}</p>
+              </div>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-muted)' }}>{edu.period}</span>
+            </div>
           ))}
         </motion.div>
       </div>

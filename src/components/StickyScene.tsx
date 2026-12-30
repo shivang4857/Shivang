@@ -33,7 +33,7 @@ export default function StickyScene({
         style={{
           position: enabled ? 'sticky' : 'relative',
           top: 0,
-          minHeight: enabled ? '100vh' : 'auto',
+          minHeight: enabled ? '100dvh' : 'auto',
           display: 'flex',
           alignItems: enabled ? 'center' : 'stretch',
         }}

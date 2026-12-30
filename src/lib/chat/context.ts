@@ -30,7 +30,7 @@ I think in distributed systems but care about the end user experience. I optimiz
     {
       role: "CTO",
       company: "Beat22",
-      period: "Jan 2026 — Present",
+      period: "Jan 2026 - Present",
       description: "CTO of Beat22, a music beats marketplace for producers and artists in India. Leads a 10-person Engineering & MarTech team and coordinates technology and engineering across discovery, catalog, KYC, streaming, analytics and platform security.",
       achievements: [
         "Grew platform GMV 2.5x by aligning the roadmap across discovery, catalog, KYC, streaming, analytics and platform security",
@@ -45,7 +45,7 @@ I think in distributed systems but care about the end user experience. I optimiz
     {
       role: "Founding Engineer",
       company: "Beat22",
-      period: "Jul 2025 — Dec 2025",
+      period: "Jul 2025 - Dec 2025",
       description: "Worked with the founding team on the platform's core systems: performance advertising, media infrastructure and play analytics.",
       achievements: [
         "Delivered a performance advertising and sponsored-discovery stack processing 100K+ ad and behavioral events daily, powering 200-300 seller campaigns a day through targeting, ranking and funnel analytics. It has since scaled to roughly 1K-2K campaigns a day, with over ₹50 lakh in ad credits sold",
@@ -57,7 +57,7 @@ I think in distributed systems but care about the end user experience. I optimiz
     {
       role: "Cloud Infrastructure & DevOps Intern",
       company: "IndiaP2P (lending platform)",
-      period: "Jan 2025 — June 2025",
+      period: "Jan 2025 - June 2025",
       description: "Cloud infrastructure and DevOps at a lending platform.",
       achievements: [
         "Re-architected the lending infrastructure into a nested serverless AWS setup, bypassing the 500-resource CloudFormation limit and enabling 10+ independently deployable services",
@@ -69,7 +69,7 @@ I think in distributed systems but care about the end user experience. I optimiz
     {
       role: "Web Developer Intern",
       company: "Onfinance (Fintech)",
-      period: "March 2023 — Nov 2023",
+      period: "March 2023 - Nov 2023",
       description: "Focused on frontend engineering at a fintech product company: scalable user interfaces, SEO and web performance.",
       achievements: [
         "Built and deployed dynamic websites and applications with high user engagement",
@@ -84,7 +84,7 @@ I think in distributed systems but care about the end user experience. I optimiz
     {
       degree: "Bachelor of Engineering in Electronics and Communication",
       institution: "Chandigarh College of Engineering & Technology (Degree Wing), Panjab University, Chandigarh",
-      period: "2021 — 2025",
+      period: "2021 - 2025",
       description: "Focused on core engineering fundamentals while self-directing deep into software engineering, distributed systems and cloud infrastructure. Competitive programming in C++ (roughly 300-400 LeetCode problems) and system-design notes kept in an Obsidian vault.",
       highlights: ["Data Structures & Algorithms", "Operating Systems", "OOPs", "DBMS", "Machine Learning", "Competitive Programming (C++)"],
     },
@@ -127,7 +127,7 @@ I think in distributed systems but care about the end user experience. I optimiz
       year: "2025",
     },
     {
-      title: "Nimbus — Distributed AI Coding-Agent Cloud",
+      title: "Nimbus - Distributed AI Coding-Agent Cloud",
       tagline: "Sandboxed AI coding agents on Firecracker microVMs, with persistent memory and full tracing.",
       description: "A personal project. A multi-agent coding platform that provisions Firecracker microVMs with GitHub App-scoped repo access. Sandboxes boot in about 125ms; load-tested to 50+ concurrent microVMs on a single multi-core host. A persistent memory engine (Qdrant vector retrieval, hierarchical summarization and a structured fact graph) was validated on synthetic 1M+ token sessions at under 200ms p95 recall, cutting prompt-token usage about 45% against a naive full-history baseline. Observability with Langfuse and OpenTelemetry GenAI semantic conventions gives 100% reasoning and tool-call tracing; a self-authored regression suite catches about 80% of injected regressions; infra-layer fault-injection testing cut mean time to detect from about 5 minutes to under 90 seconds and sustained about 98% job completion across 1,000+ synthetic jobs in multi-hour soak tests. Uses LangGraph and LangChain for orchestration.",
       tech: ["Python", "Go", "Kubernetes", "Firecracker", "Langfuse", "Qdrant", "OpenTelemetry", "Kafka"],
@@ -168,7 +168,7 @@ I think in distributed systems but care about the end user experience. I optimiz
     "Competitive Programming",
   ],
 
-  workStyle: "I own problems end to end — from architecture to deployment to monitoring. I work best in high-autonomy environments where I can prototype fast, instrument everything, and iterate with production data. I value async communication, deep focus blocks, and teams that trust engineers to make decisions.",
+  workStyle: "I own problems end to end - from architecture to deployment to monitoring. I work best in high-autonomy environments where I can prototype fast, instrument everything, and iterate with production data. I value async communication, deep focus blocks, and teams that trust engineers to make decisions.",
 
   personality: "Obsessively systematic. I build with the assumption that every system will break and design accordingly. I care about infrastructure as much as the product layer. I translate complex technical concepts into clear insights for any audience.",
 
@@ -253,7 +253,7 @@ export function serializeContext(ctx: PortfolioContext): string {
 
   sections.push(`\nPROJECTS:`);
   for (const proj of ctx.projects) {
-    sections.push(`  ${proj.title} (${proj.year}) — ${proj.tagline}`);
+    sections.push(`  ${proj.title} (${proj.year}) - ${proj.tagline}`);
     sections.push(`  ${proj.description}`);
     sections.push(`  Tech: ${proj.tech.join(', ')}`);
     sections.push('');

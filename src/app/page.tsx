@@ -4,8 +4,7 @@ import { useCallback } from 'react';
 import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
-import EducationSection from '@/components/EducationSection';
-import SkillsSection from '@/components/SkillsSection';
+import ApproachSection from '@/components/ApproachSection';
 import ExperienceSection from '@/components/ExperienceSection';
 import ProjectsSection from '@/components/ProjectsSection';
 import WritingSection from '@/components/WritingSection';
@@ -24,15 +23,14 @@ export default function Home() {
   }, []);
 
   return (
-    <main style={{ minHeight: '100vh', background: 'var(--bg-primary)' }}>
+    <main style={{ minHeight: '100dvh', background: 'var(--bg-primary)' }}>
       <ScrollProvider />
       <Header onAskClick={handleAskClick} />
       <HeroSection />
       <AboutSection />
-      <EducationSection />
-      <SkillsSection />
       <ExperienceSection />
       <ProjectsSection />
+      <ApproachSection />
       <WritingSection />
       <ContactSection />
       <Footer />
