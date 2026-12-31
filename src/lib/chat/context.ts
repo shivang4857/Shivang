@@ -99,6 +99,20 @@ I think in distributed systems but care about the end user experience. I optimiz
       year: "2025",
     },
     {
+      title: "Crucible",
+      tagline: "A 9-agent AI engine that tests a startup idea and returns a GO or NO-GO verdict.",
+      description: "Runs a business idea through market, funding, social-demand, competitor, moat and investor-narrative agents on a LangGraph state graph, grounded in live Perplexity, Crunchbase, Reddit and YouTube signal, and ends with a PMF score out of 100. Code: github.com/shivang4857/Crucible--An-AI-research-agent-for-market-insights-trends-and-ideas.",
+      tech: ["LangGraph", "Claude Sonnet", "FastAPI", "Streamlit", "Perplexity", "Crunchbase"],
+      year: "2026",
+    },
+    {
+      title: "N-Label Compliance Engine",
+      tagline: "An autonomous AI compliance engine for packaging labels in India's FMCG sector.",
+      description: "A RAG-based engine that automates packaging-label segregation, regulatory calculations and compliance workflows for packaging materials.",
+      tech: ["RAG", "Autonomous AI", "Compliance workflows"],
+      year: "2026",
+    },
+    {
       title: "Distributed Multivendor SaaS Platform",
       tagline: "Full-stack marketplace with microservices, observability, and real-time features.",
       description: "A multivendor SaaS platform with 3 roles (user, seller, admin), 10+ feature modules and 30+ secured API endpoints. Kafka-based activity tracking, Stripe seller onboarding, and observability with Prometheus, Grafana, OpenTelemetry, Loki and Jaeger.",
@@ -166,6 +180,14 @@ I think in distributed systems but care about the end user experience. I optimiz
   },
 
   faqs: [
+    {
+      question: "What are you building right now?",
+      answer: "Beyond running engineering at Beat22, I am building Tonefold, an open-source, Rust-based listening engine for voice AI agents. It measures things like pauses, overlaps and silence in a call recording and hands the agent short, readable lines, running on the CPU with no audio uploaded. It is at tonefold.dev.",
+    },
+    {
+      question: "Do you write?",
+      answer: "Yes. I publish posts on dev.to (dev.to/shivang_4857), for example on guardrails and safe file editing for AI coding agents, and short notes on X at x.com/shivang_4857.",
+    },
     {
       question: "What kind of work are you looking for?",
       answer: "I'm looking for roles where I can own systems end to end: AI and agent engineering, backend and platform engineering, forward-deployed engineering, and cloud or DevOps. I'm based in Chandigarh, targeting Bangalore-area startups, and open to relocating.",

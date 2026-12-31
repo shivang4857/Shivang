@@ -2,6 +2,7 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import { ArrowUpRight } from '@phosphor-icons/react';
 import { personalData } from '@/lib/personal-data';
 import SectionReveal from './SectionReveal';
 
@@ -30,6 +31,11 @@ export default function NowBuildingSection() {
               <span className="live-pill"><span className="live-dot" />{item.status}</span>
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: i === 0 ? 'clamp(28px, 3.4vw, 40px)' : '24px', fontWeight: 500, color: 'var(--text-primary)', margin: '18px 0 10px' }}>{item.title}</h3>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '15.5px', lineHeight: 1.65, color: 'var(--text-secondary)', margin: 0, maxWidth: '460px' }}>{item.summary}</p>
+              {item.href && (
+                <a href={item.href} target="_blank" rel="noopener noreferrer" className="pill-link" style={{ marginTop: '22px' }}>
+                  {item.href.replace(/^https?:\/\//, '')} <ArrowUpRight size={14} weight="bold" aria-hidden />
+                </a>
+              )}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '24px' }}>
                 {item.tags.map((t) => (
                   <span key={t} style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-muted)', padding: '5px 10px', borderRadius: '8px', border: '1px solid var(--border-default)' }}>{t}</span>

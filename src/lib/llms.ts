@@ -40,6 +40,7 @@ export function buildLlmsFull(): string {
     '## About', d.about.long, '',
     '## Experience', exp, '',
     '## Projects', proj, '',
+    '## Currently building', d.building.map((b) => `- ${b.title}: ${b.summary}${b.href ? ` (${b.href})` : ''}`).join('\n'), '',
     '## Skills', skills, '',
     '## Education', edu, '',
     '## How I work', d.meta.workStyle, d.meta.values.map((v) => `- ${v}`).join('\n'), '',

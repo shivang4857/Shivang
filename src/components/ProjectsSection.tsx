@@ -7,6 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { personalData } from '@/lib/personal-data';
 import useEnhancedMotion from '@/hooks/useEnhancedMotion';
 import { smoothScrollToSceneIndex } from '@/lib/scroll';
+import { ArrowUpRight } from '@phosphor-icons/react';
 import SectionReveal from './SectionReveal';
 import StickyScene from './StickyScene';
 
@@ -102,6 +103,9 @@ export default function ProjectsSection() {
                           <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.75, color: 'var(--text-secondary)', marginBottom: '18px' }}>
                             {project.description}
                           </p>
+                          {project.url && (
+                            <a href={project.url} target="_blank" rel="noopener noreferrer" className="pill-link" style={{ marginBottom: '18px' }} onClick={(e) => e.stopPropagation()}>View project <ArrowUpRight size={14} weight="bold" aria-hidden /></a>
+                          )}
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                             {project.tech.map((tech) => (
                               <span
@@ -342,7 +346,9 @@ export default function ProjectsSection() {
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', marginTop: '24px' }}>
-                <span />
+                {project.url ? (
+                  <a href={project.url} target="_blank" rel="noopener noreferrer" className="pill-link">View project <ArrowUpRight size={14} weight="bold" aria-hidden /></a>
+                ) : <span />}
                 <button
                   type="button"
                   onClick={() => jumpToIndex((activeProject + 1) % projects.length)}

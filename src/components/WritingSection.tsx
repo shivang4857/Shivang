@@ -11,6 +11,7 @@ interface DevtoArticle { title: string; url: string; published_at: string; descr
 
 const X_HANDLE = personalData.contact.twitter.split('/').pop() ?? '';
 const DEVTO_PROFILE = `https://dev.to/${personalData.devto}`;
+const clean = (t: string) => t.replace(/\s*[\u2014\u2013]\s*/g, ', ');
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default function WritingSection() {
@@ -23,7 +24,7 @@ export default function WritingSection() {
     fetch(`https://dev.to/api/articles?username=${personalData.devto}&per_page=6`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : []))
       .then((items: DevtoArticle[]) =>
-        setDevto(items.map((a) => ({ title: a.title, url: a.url, date: a.published_at, platform: 'dev.to', summary: a.description, cover: a.cover_image, minutes: a.reading_time_minutes, tags: a.tag_list })))
+        setDevto(items.map((a) => ({ title: clean(a.title), url: a.url, date: a.published_at, platform: 'dev.to', summary: clean(a.description), cover: a.cover_image, minutes: a.reading_time_minutes, tags: a.tag_list })))
       )
       .catch((e) => { if (e.name !== 'AbortError') setDevto([]); });
     return () => ctrl.abort();
@@ -63,7 +64,7 @@ export default function WritingSection() {
               >
                 {post.cover && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={post.cover} alt="" loading="lazy" className="post-cover" />
+                  <img src={post.cover} alt="" loading="lazy" className="post-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                 )}
                 <div style={{ padding: '22px 24px 24px' }}>
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-muted)' }}>

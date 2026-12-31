@@ -108,6 +108,23 @@ I work directly with the people who use what we build: producers, music engineer
       year: "2025"
     },
     {
+      title: "Crucible",
+      tagline: "A 9-agent AI engine that tests a startup idea and returns a GO or NO-GO verdict.",
+      description: "Puts a business idea through market research, funding signal, social demand, competitor discovery, moat analysis, moat destruction, moat building and an investor narrative, then scores product-market fit out of 100. Nine specialised agents run in parallel and in sequence on a LangGraph state graph, each grounded in live web, funding, Reddit and YouTube signal, and every claim ties back to a search citation.",
+      tech: ["LangGraph", "Claude Sonnet", "FastAPI", "Streamlit", "Perplexity", "Crunchbase"],
+      category: "AI / Agents",
+      year: "2026",
+      url: "https://github.com/shivang4857/Crucible--An-AI-research-agent-for-market-insights-trends-and-ideas"
+    },
+    {
+      title: "N-Label Compliance Engine",
+      tagline: "An autonomous AI compliance engine for packaging labels in India's FMCG sector.",
+      description: "A RAG-based engine that automates packaging-label segregation, regulatory calculations and compliance workflows for packaging materials, so label checks that used to be manual run end to end.",
+      tech: ["RAG", "Autonomous AI", "Compliance workflows"],
+      category: "AI / Compliance",
+      year: "2026"
+    },
+    {
       title: "Distributed Multivendor SaaS Platform",
       tagline: "Full-stack marketplace with microservices, observability, and real-time features.",
       description: "Architected an end-to-end multivendor SaaS platform with 3 roles (user/seller/admin), 10+ core feature modules (auth with OTP, seller onboarding, products, discounts, cart/wishlist, orders, coupons, notifications, chat, recommendations) and 30+ secured API endpoints. Implemented Kafka-based user activity tracking, Stripe onboarding for sellers, and full observability with Prometheus, Grafana, OpenTelemetry, Loki, and Jaeger across all microservices.",
@@ -137,21 +154,22 @@ I work directly with the people who use what we build: producers, music engineer
   // Edit this list to change the "Currently building" section. Keep entries short and true.
   building: [
     {
+      title: "Tonefold",
+      summary: "An open-source, Rust-based listening engine for voice AI agents. It measures pauses, overlaps and silence in a call and gives the agent short, readable lines. Runs on the CPU, audio is never uploaded.",
+      tags: ["Rust", "Voice AI", "MCP", "WASM"],
+      status: "Building in the open",
+      href: "https://tonefold.dev"
+    },
+    {
       title: "Beat22 Studios",
       summary: "A multi-agent AI audio studio where agents decide and a deterministic engine is accountable.",
       tags: ["Multi-agent", "Audio DSP", "RAG"],
       status: "In production"
-    },
-    {
-      title: "AI music detection",
-      summary: "A two-tier system that screens uploads for AI-generated music.",
-      tags: ["XGBoost", "CNN-Transformer", "Audio"],
-      status: "In production"
     }
-  ] as { title: string; summary: string; tags: string[]; status: string }[],
+  ] as { title: string; summary: string; tags: string[]; status: string; href?: string }[],
 
   // dev.to account used by the Writing section. Posts published there appear automatically.
-  devto: "shivang4857",
+  devto: "shivang_4857",
 
 
   // Long-form writing. Add an entry per post and the Writing section lists it automatically.
