@@ -1,7 +1,8 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
+import { User, Briefcase, SquaresFour, EnvelopeSimple, DownloadSimple } from '@phosphor-icons/react';
+import { useState, useCallback } from 'react';
 import { CV_URL } from '@/lib/constants';
 import { smoothScrollTo } from '@/lib/scroll';
 
@@ -10,12 +11,10 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-  { label: 'About', href: '#about', symbol: '◌' },
-  { label: 'Education', href: '#education', symbol: '△' },
-  { label: 'Skills', href: '#craft', symbol: '✦' },
-  { label: 'Experience', href: '#journey', symbol: '↗' },
-  { label: 'Projects', href: '#work', symbol: '▣' },
-  { label: 'Contact', href: '#contact', symbol: '@' },
+  { label: 'About', href: '#about', Icon: User },
+  { label: 'Experience', href: '#journey', Icon: Briefcase },
+  { label: 'Projects', href: '#work', Icon: SquaresFour },
+  { label: 'Contact', href: '#contact', Icon: EnvelopeSimple },
 ];
 
 export default function Header({ onAskClick }: HeaderProps) {
@@ -23,11 +22,8 @@ export default function Header({ onAskClick }: HeaderProps) {
   const [downloading, setDownloading] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handler, { passive: true });
-    return () => window.removeEventListener('scroll', handler);
-  }, []);
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 50));
 
   const handleDownloadCV = useCallback(() => {
     setDownloading(true);
@@ -49,7 +45,7 @@ export default function Header({ onAskClick }: HeaderProps) {
         right: 0,
         zIndex: 100,
         transition: 'all 0.4s ease',
-        background: scrolled ? 'rgba(17, 17, 16, 0.92)' : 'transparent',
+        background: scrolled ? 'rgba(13, 14, 16, 0.92)' : 'transparent',
         backdropFilter: scrolled ? 'blur(12px)' : 'none',
         borderBottom: scrolled ? '1px solid var(--border-subtle)' : '1px solid transparent',
       }}
@@ -71,7 +67,6 @@ export default function Header({ onAskClick }: HeaderProps) {
           whileTap={{ scale: 0.97 }}
           onClick={() => {
             smoothScrollTo(0, 0);
-            setTimeout(() => window.location.reload(), 400);
           }}
           role="button"
           tabIndex={0}
@@ -126,7 +121,7 @@ export default function Header({ onAskClick }: HeaderProps) {
                 e.currentTarget.style.color = 'var(--text-muted)';
               }}
             >
-              <span style={{ color: 'var(--accent-primary)', fontSize: '12px', opacity: 0.7 }}>{item.symbol}</span>
+              <item.Icon size={15} weight="regular" color="var(--accent-primary)" aria-hidden />
               {item.label}
             </a>
           ))}
@@ -137,6 +132,7 @@ export default function Header({ onAskClick }: HeaderProps) {
           {/* CV Download Button */}
           <motion.button
             onClick={handleDownloadCV}
+            className="header-cv"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             style={{
@@ -163,14 +159,7 @@ export default function Header({ onAskClick }: HeaderProps) {
                   transition={{ duration: 0.2 }}
                   style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
                 >
-                  <motion.svg
-                    width="14" height="14" viewBox="0 0 14 14" fill="none"
-                    animate={{ y: [0, 3, 0] }}
-                    transition={{ duration: 0.5, repeat: Infinity }}
-                  >
-                    <path d="M7 2v8M7 10l-3-3M7 10l3-3" stroke="var(--accent-primary)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M2 12h10" stroke="var(--accent-primary)" strokeWidth="1.3" strokeLinecap="round" />
-                  </motion.svg>
+                  <motion.span animate={{ y: [0, 3, 0] }} transition={{ duration: 0.5, repeat: Infinity }} style={{ display: 'flex' }}><DownloadSimple size={14} weight="bold" color="var(--accent-primary)" aria-hidden /></motion.span>
                   <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 500, color: 'var(--accent-primary)' }}>
                     Opening...
                   </span>
@@ -184,10 +173,7 @@ export default function Header({ onAskClick }: HeaderProps) {
                   transition={{ duration: 0.2 }}
                   style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
                 >
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                    <path d="M7 2v8M7 10l-3-3M7 10l3-3" stroke="var(--text-secondary)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M2 12h10" stroke="var(--text-secondary)" strokeWidth="1.3" strokeLinecap="round" />
-                  </svg>
+                  <DownloadSimple size={14} weight="bold" color="var(--text-secondary)" aria-hidden />
                   <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
                     CV
                   </span>
@@ -199,6 +185,7 @@ export default function Header({ onAskClick }: HeaderProps) {
           {/* Ask me Button */}
           <motion.button
             onClick={onAskClick}
+            className="header-ask"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             style={{
@@ -211,6 +198,7 @@ export default function Header({ onAskClick }: HeaderProps) {
               background: 'transparent',
               cursor: 'pointer',
               transition: 'border-color 0.25s',
+              whiteSpace: 'nowrap',
             }}
           >
             <div className="animate-breathe" style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--accent-primary)' }} />
@@ -297,7 +285,7 @@ export default function Header({ onAskClick }: HeaderProps) {
                   <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--text-secondary)' }}>
                     {item.label}
                   </span>
-                  <span style={{ color: 'var(--accent-primary)', fontSize: '14px' }}>{item.symbol}</span>
+                  <item.Icon size={17} weight="regular" color="var(--accent-primary)" aria-hidden />
                 </button>
               ))}
               <button

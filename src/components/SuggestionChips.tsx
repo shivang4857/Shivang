@@ -46,7 +46,7 @@ export default function SuggestionChips({ onSelect }: SuggestionChipsProps) {
           }}
           onMouseEnter={(e) => {
             const el = e.currentTarget as HTMLElement;
-            el.style.borderColor = 'rgba(212, 168, 83, 0.25)';
+            el.style.borderColor = 'rgba(232, 163, 61, 0.25)';
             el.style.color = 'var(--text-primary)';
             el.style.background = 'var(--accent-muted)';
           }}

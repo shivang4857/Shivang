@@ -7,103 +7,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { personalData } from '@/lib/personal-data';
 import useEnhancedMotion from '@/hooks/useEnhancedMotion';
 import { smoothScrollToSceneIndex } from '@/lib/scroll';
-import ProjectTerminal from './ProjectTerminal';
+import { ArrowUpRight } from '@phosphor-icons/react';
 import SectionReveal from './SectionReveal';
 import StickyScene from './StickyScene';
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface ProjectTerminalConfig {
-  eyebrow: string;
-  summary: string;
-  footer: string;
-  signals: { label: string; value: string }[];
-  commands: string[];
-  outputs: Record<number, string[]>;
-}
-
-const TERMINAL_CONTENT: Record<string, ProjectTerminalConfig> = {
-  'Distributed Multivendor SaaS Platform': {
-    eyebrow: 'platform runtime',
-    summary: 'Marketplace orchestration, realtime event flow, and observability all in one rail instead of a wall of architecture words.',
-    footer: 'The point here was not feature count. It was getting a busy commerce system to behave under load without turning operations into theatre.',
-    signals: [
-      { label: 'surface', value: 'multivendor commerce' },
-      { label: 'mode', value: 'services + queues' },
-      { label: 'watch', value: 'otel + metrics' },
-    ],
-    commands: [
-      'nx deploy marketplace --scope api,worker,realtime',
-      'stream-events --topic user.activity --sink recommendations',
-      'trace-checkout --span orders.checkout --budget 200ms',
-    ],
-    outputs: {
-      0: ['gateway healthy', 'seller, buyer, and admin flows wired'],
-      1: ['Kafka lag stable', 'ranking and notification events flowing'],
-      2: ['trace resolved in 184ms', 'Prometheus targets staying green'],
-    },
-  },
-  'Firecracker-Powered AI Coding Agent': {
-    eyebrow: 'sandbox runtime',
-    summary: 'This project needed isolation, orchestration, and enough context discipline to let an agent work without becoming a liability.',
-    footer: 'The terminal sits here because this project is infrastructure first. The interaction should feel like controlled execution, not a flashy demo.',
-    signals: [
-      { label: 'surface', value: 'microVM sandbox' },
-      { label: 'mode', value: 'agent orchestration' },
-      { label: 'watch', value: 'bundle + state' },
-    ],
-    commands: [
-      'spawn-vm --profile agent-sandbox --isolation firecracker',
-      'mount-workspace --context 1m-tokens --policy prune-smart',
-      'orchestrate-run --tools shell,exec,fs,xdot --bundle output.zip',
-    ],
-    outputs: {
-      0: ['microVM ready', 'display server booted', 'sandbox boundary locked'],
-      1: ['workspace attached', 'context window hydrated', 'state metadata indexed'],
-      2: ['job completed', 'artifacts packaged', 'bundle ready for download'],
-    },
-  },
-  'Conversational Portfolio': {
-    eyebrow: 'interaction runtime',
-    summary: 'This site is part narrative, part query surface. The terminal rail translates that into the systems underneath instead of more marketing copy.',
-    footer: 'The product choice here was simple: stop making visitors hunt and let the interface answer directly.',
-    signals: [
-      { label: 'surface', value: 'portfolio + chat' },
-      { label: 'mode', value: 'RAG guided UX' },
-      { label: 'watch', value: 'prompt boundaries' },
-    ],
-    commands: [
-      'index-profile --source personal-data.ts --mode retrieval',
-      'bind-chat --strict-context --placeholder rotate-smart',
-      'compose-scroll --lenis gsap --scene projects',
-    ],
-    outputs: {
-      0: ['context slices cached', 'assistant constrained to portfolio scope'],
-      1: ['query surface live', 'typed suggestions filtered by intent'],
-      2: ['hero untouched', 'storytelling layers synced to scroll'],
-    },
-  },
-  'Mystery Message — Anonymous Message Sending Platform': {
-    eyebrow: 'product runtime',
-    summary: 'Anonymous products are mostly trust problems. The interesting work is in guardrails, verification, and keeping the flow lightweight.',
-    footer: 'It is a simple interaction on the surface, but the product only works if identity and message integrity stay boringly reliable.',
-    signals: [
-      { label: 'surface', value: 'anonymous inbox' },
-      { label: 'mode', value: 'link-based flow' },
-      { label: 'watch', value: 'auth + validation' },
-    ],
-    commands: [
-      'provision-profile-link --mode anonymous',
-      'validate-message --schema zod --delivery inbox',
-      'issue-auth-session --provider nextauth --notify resend',
-    ],
-    outputs: {
-      0: ['public link generated', 'sender identity stays hidden'],
-      1: ['payload sanitized', 'message queued for recipient inbox'],
-      2: ['owner verified', 'notification and session flow ready'],
-    },
-  },
-};
 
 export default function ProjectsSection() {
   const projects = personalData.projects;
@@ -143,25 +52,17 @@ export default function ProjectsSection() {
     return (
       <SectionReveal id="work">
         <div style={{ maxWidth: '720px', margin: '0 auto', padding: '80px 28px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '52px' }}>
-            <div style={{ width: '36px', height: '1px', background: 'var(--accent-primary)', opacity: 0.4 }} />
-            <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 500, letterSpacing: '0.18em', color: 'var(--text-muted)', textTransform: 'uppercase' as const }}>
-              Chapter 05 - The Work
-            </span>
-          </div>
 
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px, 5vw, 52px)', fontWeight: 500, lineHeight: 1.15, color: 'var(--text-primary)', marginBottom: '16px' }}>
-            Selected <span style={{ color: 'var(--text-accent)' }}>Thought Pieces.</span>
+            Selected <span style={{ color: 'var(--text-accent)' }}>projects.</span>
           </h2>
 
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', lineHeight: 1.75, color: 'var(--text-muted)', marginBottom: '36px', maxWidth: '520px' }}>
-            Each project is an argument about how something should work, feel, or exist.
+            What I built and how it works.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {projects.map((project, idx) => {
-              const terminal = TERMINAL_CONTENT[project.title];
-
               return (
                 <div
                   key={project.title}
@@ -202,6 +103,9 @@ export default function ProjectsSection() {
                           <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.75, color: 'var(--text-secondary)', marginBottom: '18px' }}>
                             {project.description}
                           </p>
+                          {project.url && (
+                            <a href={project.url} target="_blank" rel="noopener noreferrer" className="pill-link" style={{ marginBottom: '18px' }} onClick={(e) => e.stopPropagation()}>View project <ArrowUpRight size={14} weight="bold" aria-hidden /></a>
+                          )}
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                             {project.tech.map((tech) => (
                               <span
@@ -212,7 +116,7 @@ export default function ProjectsSection() {
                                   color: 'var(--text-accent)',
                                   padding: '6px 12px',
                                   borderRadius: '999px',
-                                  border: '1px solid rgba(212, 168, 83, 0.14)',
+                                  border: '1px solid rgba(232, 163, 61, 0.14)',
                                   background: 'var(--accent-muted)',
                                 }}
                               >
@@ -220,18 +124,6 @@ export default function ProjectsSection() {
                               </span>
                             ))}
                           </div>
-                          {terminal && (
-                            <ProjectTerminal
-                              title={project.title}
-                              eyebrow={terminal.eyebrow}
-                              summary={terminal.summary}
-                              commands={terminal.commands}
-                              outputs={terminal.outputs}
-                              signals={terminal.signals}
-                              footer={terminal.footer}
-                              marginTop={22}
-                            />
-                          )}
                         </div>
                       </motion.div>
                     )}
@@ -246,7 +138,6 @@ export default function ProjectsSection() {
   }
 
   const project = projects[activeProject] ?? projects[0];
-  const terminal = TERMINAL_CONTENT[project.title];
   const direction = activeProject % 2 === 0 ? 1 : -1;
 
   return (
@@ -271,21 +162,15 @@ export default function ProjectsSection() {
             animate={{ x: progress * -18, y: progress * -6 }}
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '40px' }}>
-              <div style={{ width: '36px', height: '1px', background: 'var(--accent-primary)', opacity: 0.4 }} />
-              <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 500, letterSpacing: '0.18em', color: 'var(--text-muted)', textTransform: 'uppercase' as const }}>
-                Chapter 05 - The Work
-              </span>
-            </div>
 
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(42px, 5vw, 64px)', fontWeight: 500, lineHeight: 1.05, color: 'var(--text-primary)', marginBottom: '16px' }}>
-              Featured
+              Selected
               <br />
-              <span style={{ color: 'var(--text-accent)' }}>build logic.</span>
+              <span style={{ color: 'var(--text-accent)' }}>projects.</span>
             </h2>
 
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', lineHeight: 1.8, color: 'var(--text-muted)', marginBottom: '24px', maxWidth: '390px' }}>
-              Scroll for rhythm. Jump when you already know which system you want to inspect.
+              Pick a project to see how it works.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '22px' }}>
@@ -299,7 +184,7 @@ export default function ProjectsSection() {
                     style={{
                       padding: '8px 14px',
                       borderRadius: '999px',
-                      border: isActive ? '1px solid rgba(212, 168, 83, 0.28)' : '1px solid var(--border-subtle)',
+                      border: isActive ? '1px solid rgba(232, 163, 61, 0.28)' : '1px solid var(--border-subtle)',
                       background: isActive ? 'var(--accent-muted)' : 'transparent',
                       color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',
                       cursor: 'pointer',
@@ -312,13 +197,6 @@ export default function ProjectsSection() {
                   </button>
                 );
               })}
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-              <div style={{ width: '24px', height: '1px', background: 'rgba(212, 168, 83, 0.28)' }} />
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.16em', color: 'var(--text-muted)' }}>
-                JUMP LANE
-              </span>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -375,7 +253,7 @@ export default function ProjectsSection() {
                 position: 'absolute',
                 inset: '18px -8px -10px 24px',
                 borderRadius: '30px',
-                border: '1px solid rgba(212, 168, 83, 0.06)',
+                border: '1px solid rgba(232, 163, 61, 0.06)',
                 background: 'rgba(255,255,255,0.02)',
               }}
             />
@@ -387,8 +265,8 @@ export default function ProjectsSection() {
                 position: 'absolute',
                 inset: '-16px 42px 42px -18px',
                 borderRadius: '34px',
-                border: '1px solid rgba(212, 168, 83, 0.04)',
-                background: 'linear-gradient(180deg, rgba(212, 168, 83, 0.03), transparent)',
+                border: '1px solid rgba(232, 163, 61, 0.04)',
+                background: 'linear-gradient(180deg, rgba(232, 163, 61, 0.03), transparent)',
                 pointerEvents: 'none',
               }}
             />
@@ -402,16 +280,13 @@ export default function ProjectsSection() {
                 position: 'relative',
                 padding: '30px',
                 borderRadius: '32px',
-                border: '1px solid rgba(212, 168, 83, 0.12)',
+                border: '1px solid rgba(232, 163, 61, 0.12)',
                 background: 'linear-gradient(180deg, rgba(37,35,32,0.96), rgba(30,29,26,0.96))',
                 boxShadow: '0 22px 90px rgba(0, 0, 0, 0.26)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '20px', alignItems: 'flex-start', marginBottom: '24px' }}>
                 <div>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.14em', color: 'var(--text-muted)' }}>
-                    FEATURED PROJECT
-                  </span>
                   <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3vw, 46px)', fontWeight: 500, lineHeight: 1.05, color: 'var(--text-primary)', marginTop: '10px', marginBottom: '10px' }}>
                     {project.title}
                   </h3>
@@ -432,12 +307,12 @@ export default function ProjectsSection() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: terminal ? 'minmax(0, 1.18fr) minmax(300px, 0.82fr)' : '1fr auto',
+                  gridTemplateColumns: '1fr',
                   gap: '22px',
                   alignItems: 'start',
                   padding: '20px 0 22px',
-                  borderTop: '1px solid rgba(200, 180, 140, 0.08)',
-                  borderBottom: '1px solid rgba(200, 180, 140, 0.08)',
+                  borderTop: '1px solid rgba(190, 196, 208, 0.08)',
+                  borderBottom: '1px solid rgba(190, 196, 208, 0.08)',
                   marginBottom: '18px',
                 }}
               >
@@ -445,70 +320,7 @@ export default function ProjectsSection() {
                   <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.8, color: 'var(--text-secondary)', margin: 0 }}>
                     {project.description}
                   </p>
-
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '10px', marginTop: '22px' }}>
-                    <div
-                      style={{
-                        padding: '12px 14px',
-                        borderRadius: '16px',
-                        border: '1px solid rgba(212, 168, 83, 0.08)',
-                        background: 'rgba(255,255,255,0.02)',
-                      }}
-                    >
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', letterSpacing: '0.14em', color: 'var(--text-muted)', marginBottom: '6px' }}>
-                        CATEGORY
-                      </div>
-                      <div style={{ fontFamily: 'var(--font-body)', fontSize: '13px', lineHeight: 1.5, color: 'var(--text-primary)' }}>
-                        {project.category}
-                      </div>
-                    </div>
-
-                    <div
-                      style={{
-                        padding: '12px 14px',
-                        borderRadius: '16px',
-                        border: '1px solid rgba(212, 168, 83, 0.08)',
-                        background: 'rgba(255,255,255,0.02)',
-                      }}
-                    >
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', letterSpacing: '0.14em', color: 'var(--text-muted)', marginBottom: '6px' }}>
-                        YEAR
-                      </div>
-                      <div style={{ fontFamily: 'var(--font-body)', fontSize: '13px', lineHeight: 1.5, color: 'var(--text-primary)' }}>
-                        {project.year}
-                      </div>
-                    </div>
-
-                    <div
-                      style={{
-                        padding: '12px 14px',
-                        borderRadius: '16px',
-                        border: '1px solid rgba(212, 168, 83, 0.08)',
-                        background: 'rgba(255,255,255,0.02)',
-                      }}
-                    >
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', letterSpacing: '0.14em', color: 'var(--text-muted)', marginBottom: '6px' }}>
-                        STACK
-                      </div>
-                      <div style={{ fontFamily: 'var(--font-body)', fontSize: '13px', lineHeight: 1.5, color: 'var(--text-primary)' }}>
-                        {project.tech.length} moving parts
-                      </div>
-                    </div>
-                  </div>
                 </div>
-
-                {terminal && (
-                  <ProjectTerminal
-                    title={project.title}
-                    eyebrow={terminal.eyebrow}
-                    summary={terminal.summary}
-                    commands={terminal.commands}
-                    outputs={terminal.outputs}
-                    signals={terminal.signals}
-                    footer={terminal.footer}
-                    marginTop={0}
-                  />
-                )}
               </div>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '0' }}>
@@ -524,7 +336,7 @@ export default function ProjectsSection() {
                       color: 'var(--text-accent)',
                       padding: '7px 12px',
                       borderRadius: '999px',
-                      border: '1px solid rgba(212, 168, 83, 0.14)',
+                      border: '1px solid rgba(232, 163, 61, 0.14)',
                       background: 'var(--accent-muted)',
                     }}
                   >
@@ -534,9 +346,9 @@ export default function ProjectsSection() {
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', marginTop: '24px' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.14em', color: 'var(--text-muted)' }}>
-                  DON’T DRAG THROUGH THE WHOLE REEL. JUMP WHERE THE WORK GETS INTERESTING.
-                </span>
+                {project.url ? (
+                  <a href={project.url} target="_blank" rel="noopener noreferrer" className="pill-link">View project <ArrowUpRight size={14} weight="bold" aria-hidden /></a>
+                ) : <span />}
                 <button
                   type="button"
                   onClick={() => jumpToIndex((activeProject + 1) % projects.length)}
@@ -549,7 +361,7 @@ export default function ProjectsSection() {
                     fontSize: '13px',
                   }}
                 >
-                  Next project →
+                  Next project
                 </button>
               </div>
             </motion.div>

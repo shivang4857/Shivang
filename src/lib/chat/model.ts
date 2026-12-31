@@ -1,5 +1,6 @@
 import OpenAI from 'openai';
 import { buildMessages } from './prompt';
+import { ChatTurn } from './types';
 
 const FALLBACK_MESSAGE = "I'm temporarily unable to respond right now. Please try again in a moment.";
 const MODEL = 'gpt-4o-mini';
@@ -20,10 +21,10 @@ function getClient(): OpenAI {
   return client;
 }
 
-export async function generateAnswer(userMessage: string): Promise<{ answer: string; error: boolean }> {
+export async function generateAnswer(userMessage: string, history: ChatTurn[] = []): Promise<{ answer: string; error: boolean }> {
   try {
     const openai = getClient();
-    const messages = buildMessages(userMessage);
+    const messages = buildMessages(userMessage, history);
 
     const response = await openai.chat.completions.create({
       model: MODEL,
